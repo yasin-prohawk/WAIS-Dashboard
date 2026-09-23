@@ -511,6 +511,81 @@ const MONTHLY_DATA: Record<string, any> = {
   },
 };
 
+// Pending SNF / Variation activities, keyed by service then month
+const SERVICES = ["FEMS", "BEMS", "CLS", "LLS", "HWMS"];
+const PENDING_DATA: Record<string, Record<string, { snf: number; bulkAuth: number; assetReg: number; vvf: number }>> = {
+  FEMS: {
+    Jan: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Feb: { snf: 1, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Mar: { snf: 0, bulkAuth: 1, assetReg: 0, vvf: 0 },
+    Apr: { snf: 1, bulkAuth: 0, assetReg: 1, vvf: 0 },
+    May: { snf: 0, bulkAuth: 0, assetReg: 1, vvf: 1 },
+    Jun: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Jul: { snf: 1, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Aug: { snf: 1, bulkAuth: 0, assetReg: 1, vvf: 0 },
+    Sep: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Oct: { snf: 0, bulkAuth: 1, assetReg: 0, vvf: 0 },
+    Nov: { snf: 1, bulkAuth: 0, assetReg: 0, vvf: 1 },
+    Dec: { snf: 0, bulkAuth: 0, assetReg: 1, vvf: 0 },
+  },
+  BEMS: {
+    Jan: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Feb: { snf: 0, bulkAuth: 0, assetReg: 1, vvf: 0 },
+    Mar: { snf: 1, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Apr: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 1 },
+    May: { snf: 1, bulkAuth: 1, assetReg: 0, vvf: 0 },
+    Jun: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Jul: { snf: 0, bulkAuth: 0, assetReg: 1, vvf: 0 },
+    Aug: { snf: 2, bulkAuth: 1, assetReg: 0, vvf: 1 },
+    Sep: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Oct: { snf: 1, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Nov: { snf: 0, bulkAuth: 0, assetReg: 1, vvf: 0 },
+    Dec: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+  },
+  CLS: {
+    Jan: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Feb: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Mar: { snf: 0, bulkAuth: 0, assetReg: 1, vvf: 0 },
+    Apr: { snf: 1, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    May: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Jun: { snf: 0, bulkAuth: 1, assetReg: 0, vvf: 0 },
+    Jul: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Aug: { snf: 0, bulkAuth: 0, assetReg: 2, vvf: 0 },
+    Sep: { snf: 1, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Oct: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Nov: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 1 },
+    Dec: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+  },
+  LLS: {
+    Jan: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Feb: { snf: 1, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Mar: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Apr: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    May: { snf: 0, bulkAuth: 1, assetReg: 0, vvf: 0 },
+    Jun: { snf: 0, bulkAuth: 0, assetReg: 1, vvf: 0 },
+    Jul: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Aug: { snf: 1, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Sep: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Oct: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Nov: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Dec: { snf: 0, bulkAuth: 0, assetReg: 1, vvf: 0 },
+  },
+  HWMS: {
+    Jan: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Feb: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Mar: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Apr: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    May: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Jun: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Jul: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Aug: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Sep: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Oct: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Nov: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+    Dec: { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 },
+  },
+};
+
 /* ─── THEMES ────────────────────────────────────── */
 const THEMES = {
   dark: {
@@ -567,7 +642,7 @@ function drawChart(id: string, type: string, data: any, options: any) {
   } catch (e) { }
 }
 
-function mkBar(id: string, labels: string[], datasets: any[], T: Theme, extra?: any) {
+function mkBar(id: string, labels: string[], values: number[], colors: string[], T: Theme, extra?: any) {
   const scales: any = {
     x: { grid: { color: T.gridColor }, ticks: { color: T.tickColor, font: { size: 10 } }, border: { color: "transparent" } },
     y: { grid: { color: T.gridColor }, ticks: { color: T.tickColor, font: { size: 10 } }, border: { color: "transparent" } }
@@ -576,24 +651,18 @@ function mkBar(id: string, labels: string[], datasets: any[], T: Theme, extra?: 
     scales.x.stacked = true;
     scales.y.stacked = true;
   }
-  drawChart(id, "bar", { labels, datasets }, { 
-    responsive: true, 
+  drawChart(id, "bar", {
+    labels,
+    datasets: [{ data: values, backgroundColor: colors, borderRadius: extra?.borderRadius ?? 4, borderWidth: 0 }]
+  }, {
+    responsive: true,
     maintainAspectRatio: false,
-    plugins: { 
-      legend: { 
-        display: true, 
-        position: "bottom" as const, 
-        labels: { 
-          color: T.muted, 
-          font: { size: 9 }, 
-          boxWidth: 10, 
-          padding: 8, 
-          usePointStyle: true 
-        } 
-      } 
+    indexAxis: extra?.indexAxis || "x",
+    plugins: {
+      legend: { display: false }
     },
     scales,
-    ...extra 
+    ...extra
   });
 }
 
@@ -683,6 +752,11 @@ export default function VMDashboard() {
   const [frequencyKey, setFrequencyKey] = useState("all");
   const [selectedYear, setSelectedYear] = useState("2026");
   const [viewMode, setViewMode] = useState<"count" | "area">("count");
+
+  // Pending SNF/Variation Activities table — defaults to current month / FEMS (no filters shown)
+  const [pendingMonth] = useState("Aug");
+  const [pendingService] = useState("FEMS");
+
   const T = THEMES[themeName];
   const scriptsReady = useRef(false);
   const chartsInited = useRef(false);
@@ -690,7 +764,15 @@ export default function VMDashboard() {
   const htc = getContrastText(HDR);
 
   const years = ["2026", "2025", "2024", "2023", "2022"];
-  
+
+  const pendingData = PENDING_DATA[pendingService]?.[pendingMonth] || { snf: 0, bulkAuth: 0, assetReg: 0, vvf: 0 };
+  const pendingCols: { label: string; value: number }[] = [
+    { label: "Pending for SNF", value: pendingData.snf },
+    { label: "Pending for Bulk Authorization", value: pendingData.bulkAuth },
+    { label: "Pending for Asset Registration", value: pendingData.assetReg },
+    { label: "Pending for VVF Submission", value: pendingData.vvf },
+  ];
+
   // Frequency Key options based on Frequency selection
   const getFrequencyKeys = () => {
     if (frequency === "monthly") {
@@ -846,6 +928,7 @@ export default function VMDashboard() {
   const card = (e?: React.CSSProperties): React.CSSProperties => ({ background: T.card, border: `1px solid ${T.border}`, borderRadius: 16, ...e });
   const thStyle: React.CSSProperties = { background: T.tableHeaderBg, color: T.accent, padding: "10px 14px", textAlign: "left", fontWeight: 700, fontSize: 12, borderBottom: `2px solid ${T.border}` };
   const tdStyle: React.CSSProperties = { padding: "10px 14px", borderBottom: `1px solid ${T.border}`, color: T.text };
+  const selectStyle: React.CSSProperties = { background: T.cardAlt, color: T.text, border: `1px solid ${T.border}`, padding: "6px 28px 6px 12px", borderRadius: 8, fontSize: 12, cursor: "pointer" };
 
   return (
     <div className="dashboard-module-page" style={{ fontFamily: "'DM Sans',system-ui,sans-serif", background: T.bg, color: T.text, fontSize: 15, height: "100vh", display: "flex", flexDirection: "column", overflow: "hidden" }}>
@@ -944,6 +1027,42 @@ export default function VMDashboard() {
 
       {/* CONTENT */}
       <div style={{ flex: 1, overflow: "auto", padding: "20px 24px" }}>
+
+        {/* ── PENDING SNF / VARIATION ACTIVITIES (table only) ── */}
+        <div style={{ overflowX: "auto", marginBottom: 24 }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, tableLayout: "fixed" }}>
+            <thead>
+              <tr>
+                {pendingCols.map(col => (
+                  <th key={col.label} style={{ background: T.accent, color: "#fff", padding: "12px 14px", textAlign: "center", fontWeight: 700, fontSize: 12, border: `1px solid ${T.border}` }}>
+                    {col.label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                {pendingCols.map(col => (
+                  <td
+                    key={col.label}
+                    style={{
+                      padding: "12px 14px",
+                      textAlign: "center",
+                      border: `1px solid ${T.border}`,
+                      background: T.card,
+                      color: col.value > 0 ? T.accent : T.muted,
+                      fontWeight: col.value > 0 ? 700 : 500,
+                      textDecoration: col.value > 0 ? "underline" : "none",
+                      cursor: col.value > 0 ? "pointer" : "default",
+                    }}
+                  >
+                    {col.value}
+                  </td>
+                ))}
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         {/* ── KPI CARDS ── */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16, marginBottom: 24 }}>
