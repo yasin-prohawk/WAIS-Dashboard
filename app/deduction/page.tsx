@@ -9,6 +9,7 @@ declare global { interface Window { Chart: any; XLSX: any; } }
 /* ─── DEDUCTION DATA ────────────────────────────── */
 const MONTHS_10 = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct"];
 
+/* NOTE: `revenue` values are PLACEHOLDERS — replace with real figures */
 const SERVICES = [
   {
     id: "FEMS",
@@ -25,6 +26,7 @@ const SERVICES = [
     ],
     totalDeduction: 31000.00,
     totalUserArea: 52,
+    revenue: 3800000.00,
   },
   {
     id: "BEMS",
@@ -41,6 +43,7 @@ const SERVICES = [
     ],
     totalDeduction: 44000.00,
     totalUserArea: 52,
+    revenue: 3550000.00,
   },
   {
     id: "CLS",
@@ -57,6 +60,7 @@ const SERVICES = [
     ],
     totalDeduction: 13050.00,
     totalUserArea: 52,
+    revenue: 2970000.00,
   },
   {
     id: "LLS",
@@ -73,6 +77,7 @@ const SERVICES = [
     ],
     totalDeduction: 17500.00,
     totalUserArea: 52,
+    revenue: 1700000.00,
   },
   {
     id: "HWMS",
@@ -89,6 +94,7 @@ const SERVICES = [
     ],
     totalDeduction: 1735.00,
     totalUserArea: 52,
+    revenue: 5780000.00,
   },
 ];
 
@@ -244,8 +250,7 @@ export default function DeductionDashboard(){
   /* ── Aggregates ── */
   const overallTotalDeductionPct = SERVICES.reduce((sum, s) => sum + s.overall, 0);
   const overallTotalDeductionRM  = SERVICES.reduce((sum, s) => sum + s.totalDeduction, 0);
-  const totalUserAreas  = SERVICES.reduce((sum, s) => sum + s.totalUserArea, 0);
-  const totalIndicators = SERVICES.reduce((sum, s) => sum + s.indicators.length, 0);
+  const overallTotalRevenueRM    = SERVICES.reduce((sum, s) => sum + s.revenue, 0);
 
   const currentService = activeService === "all" ? null : SERVICES.find(s => s.id === activeService);
 
@@ -267,7 +272,7 @@ export default function DeductionDashboard(){
   const initCharts=()=>{
     if(!window.Chart){setTimeout(initCharts,200);return;}
 
-    ["overviewLine","overviewBar","overviewPie","serviceLine","servicePie","serviceBar"].forEach(id=>{
+    ["overviewLine","overviewBar","serviceLine","servicePie","serviceBar"].forEach(id=>{
       const c=document.getElementById(id) as HTMLCanvasElement;
       if(c){const ex=window.Chart.getChart(c);if(ex)ex.destroy();}
     });
@@ -311,7 +316,6 @@ export default function DeductionDashboard(){
     });
 
     mkBar("overviewBar", SERVICES.map(s => s.id), SERVICES.map(s => s.overall), SERVICES.map(s => s.accent), T, { borderRadius: 6 });
-    mkPie("overviewPie", SERVICES.map(s => s.id), SERVICES.map(s => s.overall), SERVICES.map(s => s.accent), T, "55%");
 
     if (currentService) {
       mkLine("serviceLine", MONTHS_10, [{
@@ -393,29 +397,24 @@ export default function DeductionDashboard(){
         {/* ═══ ALL SERVICES OVERVIEW ═══ */}
         {activeService === "all" && (
           <>
-            {/* ── KPI Cards Row (4 cards) ── */}
-            <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:14,marginBottom:16}}>
+            {/* ── KPI Cards Row (3 cards) ── */}
+            <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:14,marginBottom:16}}>
 
-              {/* 1 — Total Services */}
-              <div style={{...card({padding:"16px",textAlign:"center"}),background:"linear-gradient(135deg,#0EA5E912,#8B5CF608)"}}>
-                <div style={{fontSize:10,color:T.muted,textTransform:"uppercase",marginBottom:6}}>Total Services</div>
-                <div style={{fontSize:32,fontWeight:800,color:T.text}}>{SERVICES.length}</div>
-              </div>
-
-              {/* 2 — Total Indicators */}
+              {/* 1 — Total Revenue */}
               <div style={{...card({padding:"16px",textAlign:"center"}),background:"linear-gradient(135deg,#F59E0B12,#F59E0B08)"}}>
-                <div style={{fontSize:10,color:T.muted,textTransform:"uppercase",marginBottom:6}}>Total Indicators</div>
-                <div style={{fontSize:32,fontWeight:800,color:"#F59E0B"}}>{totalIndicators}</div>
+                <div style={{fontSize:10,color:T.muted,textTransform:"uppercase",marginBottom:6}}>Total Revenue (RM)</div>
+                <div style={{fontSize:26,fontWeight:800,color:"#F59E0B",lineHeight:1.2}}>{fmtRM(overallTotalRevenueRM)}</div>
+                <div style={{fontSize:9,color:T.muted,marginTop:4}}>All services combined</div>
               </div>
 
-              {/* 3 — Total % Deduction (all services combined) */}
+              {/* 2 — Total % Deduction (all services combined) */}
               <div style={{...card({padding:"16px",textAlign:"center"}),background:"linear-gradient(135deg,#EF444412,#EF444408)"}}>
                 <div style={{fontSize:10,color:T.muted,textTransform:"uppercase",marginBottom:6}}>Total % Deduction</div>
                 <div style={{fontSize:32,fontWeight:800,color:T.danger}}>{overallTotalDeductionPct.toFixed(2)}<span style={{fontSize:14,fontWeight:600}}>%</span></div>
                 <div style={{fontSize:9,color:T.muted,marginTop:4}}>All services combined</div>
               </div>
 
-              {/* 4 — Total Deduction RM */}
+              {/* 3 — Total Deduction RM */}
               <div style={{...card({padding:"16px",textAlign:"center"}),background:"linear-gradient(135deg,#10B98112,#10B98108)"}}>
                 <div style={{fontSize:10,color:T.muted,textTransform:"uppercase",marginBottom:6}}>Total Deduction (RM)</div>
                 <div style={{fontSize:26,fontWeight:800,color:T.success,lineHeight:1.2}}>{fmtRM(overallTotalDeductionRM)}</div>
@@ -463,7 +462,7 @@ export default function DeductionDashboard(){
             </div>
 
             {/* ── Charts Row ── */}
-            <div style={{display:"grid",gridTemplateColumns:"2fr 1fr 1fr",gap:14,marginBottom:16}}>
+            <div style={{display:"grid",gridTemplateColumns:"2fr 1fr",gap:14,marginBottom:16}}>
               <div style={{...card({padding:"16px"})}}>
                 <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:12}}>
                   <span style={{fontSize:13,fontWeight:700,color:T.text}}>% Deduction Trend — All Services (Jan–Oct {selectedYear})</span>
@@ -477,12 +476,6 @@ export default function DeductionDashboard(){
                 <div style={{fontSize:13,fontWeight:700,color:T.text,marginBottom:12}}>Overall % Deduction by Service</div>
                 <div style={{position:"relative",height:300}}><canvas id="overviewBar" /></div>
               </div>
-              <div style={{...card({padding:"16px"})}}>
-                <div style={{fontSize:13,fontWeight:700,color:T.text,marginBottom:12}}>Deduction Distribution</div>
-                <div style={{position:"relative",height:300,display:"flex",alignItems:"center",justifyContent:"center"}}>
-                  <canvas id="overviewPie" style={{maxWidth:240,maxHeight:240}} />
-                </div>
-              </div>
             </div>
 
             {/* ── Summary Table ── */}
@@ -491,7 +484,7 @@ export default function DeductionDashboard(){
               <table style={{width:"100%",borderCollapse:"collapse",fontSize:12}}>
                 <thead>
                   <tr>
-                    {["Service","% Deduction Overall","Deduction (RM)","Indicators","Trend","Status"].map(h=>(
+                    {["Service","% Deduction Overall","Deduction (RM)","Revenue (RM)"].map(h=>(
                       <th key={h} style={thStyle}>{h}</th>
                     ))}
                   </tr>
@@ -508,17 +501,7 @@ export default function DeductionDashboard(){
                       <td style={{...tdStyle,fontWeight:600,color:svc.accent}}>{svc.id}</td>
                       <td style={tdStyle}>{svc.overall.toFixed(2)}%</td>
                       <td style={{...tdStyle,fontWeight:600,color:T.success}}>{fmtRM(svc.totalDeduction)}</td>
-                      <td style={tdStyle}>{svc.indicators.length}</td>
-                      <td style={tdStyle}>
-                        <Badge color={svc.overall < 0.5 ? "green" : svc.overall < 1.0 ? "blue" : "warn"} T={T}>
-                          {svc.overall < 0.5 ? "Low" : svc.overall < 1.0 ? "Moderate" : "High"}
-                        </Badge>
-                      </td>
-                      <td style={tdStyle}>
-                        <Badge color={svc.overall < 1.0 ? "green" : "warn"} T={T}>
-                          {svc.overall < 1.0 ? "OK" : "Review"}
-                        </Badge>
-                      </td>
+                      <td style={{...tdStyle,fontWeight:600,color:"#F59E0B"}}>{fmtRM(svc.revenue)}</td>
                     </tr>
                   ))}
                   {/* ── Totals row ── */}
@@ -526,9 +509,7 @@ export default function DeductionDashboard(){
                     <td style={{...tdStyle,fontWeight:800,color:T.text}}>TOTAL</td>
                     <td style={{...tdStyle,fontWeight:800,color:T.danger}}>{overallTotalDeductionPct.toFixed(2)}%</td>
                     <td style={{...tdStyle,fontWeight:800,color:T.success}}>{fmtRM(overallTotalDeductionRM)}</td>
-                    <td style={{...tdStyle,fontWeight:800,color:T.text}}>{totalIndicators}</td>
-                    <td style={tdStyle}></td>
-                    <td style={tdStyle}></td>
+                    <td style={{...tdStyle,fontWeight:800,color:"#F59E0B"}}>{fmtRM(overallTotalRevenueRM)}</td>
                   </tr>
                 </tbody>
               </table>
